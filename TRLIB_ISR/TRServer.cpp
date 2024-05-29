@@ -83,8 +83,19 @@ int TRServer::reConnect() {
 }
 
 void TRServer::disConnect(int fd) {
-	std::cout << mServerMap[fd].getName() << " disconnect" << std::endl;
-	mServerNum--;
-	mDisconnectServerAddrs.push_back(mServerMap[fd]);
-	mServerMap.erase(fd);
+	// std::cout << mServerMap[fd].getName() << " disconnect" << std::endl;
+	// mServerNum--;
+	// mDisconnectServerAddrs.push_back(mServerMap[fd]);
+	// mServerMap.erase(fd);
+	try {
+        if (mServerMap.find(fd) == mServerMap.end()) {
+            throw std::runtime_error("fd not found in mServerMap");
+        }
+        std::cout << mServerMap[fd].getName() << " disconnect" << std::endl;
+        mServerNum--;
+        mDisconnectServerAddrs.push_back(mServerMap[fd]);
+        mServerMap.erase(fd);
+    } catch (const std::exception &e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+    }
 }
