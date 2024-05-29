@@ -3,6 +3,9 @@
 #include <string.h>
 #include <stdlib.h>
 #include <algorithm>
+#include <iostream>
+#include <cstring>
+#include <cerrno>
 
 Buffer::Buffer()
 {
