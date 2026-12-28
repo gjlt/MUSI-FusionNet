@@ -3075,7 +3075,7 @@ int main()
         void* ret;
         if (pthread_join(tid_deviceRegist, &ret) == 0)          //等待注册线程正常退出,如果没有注册成功的退出，执行进程的退出
         {
-            if ((int)ret == -1) {
+            if ((int)(intptr_t)ret == -1) {
                 cout << "未注册成功" << endl;
                 sleep(30);
                 ptbuffer = to_string(0).c_str();

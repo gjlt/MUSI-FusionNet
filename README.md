@@ -31,11 +31,13 @@
 
 ```bash
 cd Ship9001_SAP
-cmake .
-make
-./WorkerSystem.exe
+cmake -S . -B build
+cmake --build build -j
+./build/modbus_9001
 ```
 
+> 仓库自带的 libmodbus 预编译库为 32 位 ARM 版本，供交叉编译使用；
+> 在 x86_64 本机编译请先 `sudo apt install libmodbus-dev`，CMake 会优先链接系统库。
 > 部分功能需要串口/USB 等硬件权限，可能需要 `sudo` 运行。
 
 ## 目录结构

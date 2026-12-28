@@ -57,13 +57,13 @@ make
 或编译所有 C++ 文件：
 
 ```bash
-g++ -g src/*.cpp -o WorkerSystem.exe -finput-charset=UTF-8 -fexec-charset=GBK
+g++ -g src/*.cpp -o modbus_9001 -finput-charset=UTF-8 -fexec-charset=GBK
 ```
 
 ### 运行可执行文件
 
 ```bash
-./WorkerSystem.exe
+./modbus_9001
 ```
 
 **注意**: 某些功能需要特殊权限，可能需要使用 `sudo` 运行。
@@ -193,7 +193,7 @@ sudo usermod -a -G dialout $USER
 ls -l /dev/tty*
 
 # 查看进程信息
-ps aux | grep WorkerSystem
+ps aux | grep modbus_9001
 
 # 查看系统日志（如果应用输出到系统日志）
 journalctl -f
@@ -218,7 +218,7 @@ cmake ..
 make
 
 # 运行
-./WorkerSystem.exe
+./modbus_9001
 ```
 
 ### 使用 make 直接编译
@@ -242,7 +242,7 @@ make
 A: 确保 libmodbus 库已安装或项目的 `libmodbus/` 目录完整。检查 CMakeLists.txt 中的库路径配置。
 
 ### Q: 运行时提示权限不足
-A: 某些功能需要管理员权限，使用 `sudo ./WorkerSystem.exe` 运行，或配置设备权限。
+A: 某些功能需要管理员权限，使用 `sudo ./modbus_9001` 运行，或配置设备权限。
 
 ### Q: 串口设备无法打开
 A: 检查是否有权限访问 `/dev/ttyUSB*`，运行 `sudo chmod 666 /dev/ttyUSB0` 赋予权限。

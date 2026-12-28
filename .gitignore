@@ -1,6 +1,24 @@
+# IDE / editor
 .vs/
 .vscode/
 *.ipch
 *.VC.db
 *.suo
 *.user
+
+# Build outputs
+build/
+bin/
+obj/
+*.o
+*.obj
+*.out
+*.exe
+*.pdb
+*.ilk
+*.tlog
+*.lastbuildstate
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
