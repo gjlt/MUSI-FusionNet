@@ -41,9 +41,11 @@ make
 ## 目录结构
 
 ```
-├── Base/                    # C++ 网络基础库（Poller/线程池/事件调度）
-├── Driver/                  # 设备驱动层
-├── TRLIB_ISR/               # 主工程（Visual Studio 解决方案）
-├── Ship9001_SAP/     # 船舶数据采集系统（含完整说明文档）
-└── .gitignore
+├── TRLIB_ISR/               # C++ 网络通信主工程（Visual Studio 解决方案）
+│   ├── Base/                #     网络基础库（Poller/线程池/事件调度）
+│   ├── Driver/              #     设备驱动层
+│   ├── App/                 #     应用层源码（TRLIB_ISR.vcxproj）
+│   └── TRLIB_ISR.sln        #     解决方案文件
+├── Ship9001_SAP/            # 船舶数据采集系统（含完整说明文档）
+└── README.md
 ```
