@@ -1,0 +1,6 @@
+.vs/
+.vscode/
+*.ipch
+*.VC.db
+*.suo
+*.user
