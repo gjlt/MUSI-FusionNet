@@ -23,11 +23,11 @@ typedef struct {
 int getGps(char* line,char	* _lat,char* _lon)
 {
 
-	    // ´ÓÊı¾İ¶ÁÈ¡Ò»ĞĞ
+	    // ä»æ•°æ®è¯»å–ä¸€è¡Œ
     //char line[512] = "$GPRMC,042502.00,A,2932.01902,N,10636.07161,E,0.073,,130519,,,A*79";
 		memset(_lat,0x00,20);
 		memset(_lon,0x00,20);
-		if(strchr(line, 'V') != NULL) return 0;//³¤¶ÈĞ¡ÓÚ60´ú±íÊ§°Ü
+		if(strchr(line, 'V') != NULL) return 0;//é•¿åº¦å°äº60ä»£è¡¨å¤±è´¥
 
  
     gprmc_format rmc;
@@ -93,11 +93,11 @@ int getGps(char* line,char	* _lat,char* _lon)
             pch = strtok(NULL, ",");
             rmc.date  = atoi(pch);
  
-            // Ò»°ã¿Õ
+            // ä¸€èˆ¬ç©º
             rmc.mag_variation   = 0;
             rmc.mag_var_direct  = 'W';
  
-            rmc.mode = rmc.mode; // Ö®Ç°ÒÑ¾­¶Áµ½
+            rmc.mode = rmc.mode; // ä¹‹å‰å·²ç»è¯»åˆ°
 						return 1;
  
         } else {
@@ -109,7 +109,7 @@ int getGps(char* line,char	* _lat,char* _lon)
 //		printf("%s\n", tempstr);
 		/*
  
-    // ²âÊÔÖØĞÂÉú³É GPRMC Êı¾İ£¬Ğ£ÑéÖµ»á±ä»¯
+    // æµ‹è¯•é‡æ–°ç”Ÿæˆ GPRMC æ•°æ®ï¼Œæ ¡éªŒå€¼ä¼šå˜åŒ–
     sprintf(tempstr, "%s,%06.0f,%c,%.5f,%c,%.5f,%c,%.2f,%.1f,%06u,,,%c",
             "GPRMC",
             rmc.rcv_time,
@@ -130,8 +130,8 @@ int getGps(char* line,char	* _lat,char* _lon)
 //    printf("%s\n", finalstr);
  
  
-    // ´òÓ¡ GPS×ø±êËÙ¶ÈÊ±¼ä´Á
-    fprintf(stdout, "Î³¶È\t¾­¶È\tÊ±ËÙ(Km/H)\tÊ±¼ä´Á\n");
+    // æ‰“å° GPSåæ ‡é€Ÿåº¦æ—¶é—´æˆ³
+    fprintf(stdout, "çº¬åº¦\tç»åº¦\tæ—¶é€Ÿ(Km/H)\tæ—¶é—´æˆ³\n");
 //    print_gps_point(stdout, &rmc);
 		*/
 }

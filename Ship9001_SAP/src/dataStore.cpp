@@ -66,6 +66,7 @@ int dataStore::getFileName() {
 			return 0;
 		}
 	}
+	return -1;
 }
 bool dataStore::writeToFile(const char* buff) {
 	string s = string(dictoryName) + string("/") + string(fileName);

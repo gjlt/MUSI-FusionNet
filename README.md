@@ -21,11 +21,35 @@
 
 > 📄 **详细说明文档（环境要求 / 快速开始 / 项目结构）见 [Ship9001_SAP/README.md](./Ship9001_SAP/README.md)**
 
+## 系统架构
+
+```
+┌─────────────────────────────────────────────────┐
+│ Ship9001_SAP  船舶多协议数据采集与通信管理        │
+│  设备驱动: GPS / LoRa / 蓝牙 / 4G / ESP8266 / USB │
+│  协议: Modbus RTU/TCP   系统: 看门狗/线程接收/注册 │
+├─────────────────────────────────────────────────┤
+│ TRLIB_ISR  事件驱动网络通信基础库                  │
+│  Poller(epoll/select) → EventScheduler → Timer   │
+│  ThreadPool / Thread / Log / SocketsOps          │
+└─────────────────────────────────────────────────┘
+```
+
 ## 环境要求
 
 - Ubuntu ≥ 20.04 LTS / Linux 发行版
 - CMake ≥ 3.15，GCC/G++ ≥ 9.1
 - libmodbus ≥ 3.0.0（Ship9001_SAP）
+
+## 快速开始（TRLIB_ISR）
+
+```bash
+cmake -S TRLIB_ISR -B TRLIB_ISR/build
+cmake --build TRLIB_ISR/build -j
+./TRLIB_ISR/build/trlib_isr
+```
+
+Windows 下也可打开 `TRLIB_ISR/TRLIB_ISR.sln` 用 Visual Studio 构建。
 
 ## 快速开始（Ship9001_SAP）
 

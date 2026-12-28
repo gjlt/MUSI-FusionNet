@@ -241,6 +241,7 @@ sendreg_entrance:  			//向对应的通信设备描述符写入注册请求信�
             goto select_again;
         }
     }
+    return (void*)0;
 }
 
 /*

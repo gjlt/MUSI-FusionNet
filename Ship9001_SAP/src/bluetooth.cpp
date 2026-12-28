@@ -35,6 +35,7 @@ int blue_proc_message(string &meg)
         //没有搜索到末尾，且不是g2020的蓝牙了
         return 1;
     }
+    return 0;
 }
 // 遍历com端口，寻找bluetooth设备并打开
 // 采用 select 方式检测超时
@@ -185,8 +186,10 @@ int bluetooth_open(string &device_mac)
 
 int getbtinfo()
 {
+    return 0;
 }
 
 int getbtsta()
 {
+    return 0;
 }
