@@ -19,7 +19,7 @@
 - **通信协议**：Modbus RTU/TCP
 - **系统模块**：数据管理、软件看门狗、线程接收管理、通信管理
 
-> 📄 **详细说明文档（环境要求 / 快速开始 / 项目结构）见 [Ship9001_SAP/README.md](./Ship9001_SAP-master/README.md)**
+> 📄 **详细说明文档（环境要求 / 快速开始 / 项目结构）见 [Ship9001_SAP/README.md](./Ship9001_SAP/README.md)**
 
 ## 环境要求
 
