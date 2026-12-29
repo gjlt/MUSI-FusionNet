@@ -5,22 +5,25 @@
 - `Ship9001_SAP/`：SAP 船载采集终端
 - 改自己负责的目录，跨目录改动先在群里说一声。
 
-## 分支流程
-1. 不要直接往 `master` 推代码。
-2. 每人开自己的分支：`feat/你的名字-功能` 或 `fix/你的名字-问题`
+## 协作流程（直接推 master，靠纪律防冲突）
+1. 开工前先同步：`git pull`，确保本地是最新。
+2. 改自己负责的目录；要改别人的文件，先在群里说一声。
+3. 改完本地编译通过再推：
    ```bash
-   git checkout -b feat/zhangsan-lora-retry
+   git add .
+   git commit -m "改了什么"
+   git pull --rebase   # 推之前再同步一次，避免冲突
+   git push
    ```
-3. 改完推到自己的分支，在 GitHub 上提 Pull Request 到 `master`。
-4. 至少一人看过 PR 再合并；合并后删掉自己的分支。
-5. 每天开工前先同步：`git checkout master && git pull`，再切回自己的分支 `git merge master`。
+4. push 被拒（说明有人刚推了）：先 `git pull --rebase`，解决冲突后重新编译，再 push。不要 force push。
+5. 大改动或实验性改动，开自己的分支 `feat/你的名字-功能`，稳定了再合并回 master。
 
 ## 提交信息
 一句话说清改了什么，例如：
 - `修复 ISR 离线补发队列重复发送`
 - `Ship9001: 注册失败换链路次数改为可配置`
 
-## 编译验证（提 PR 前必须本地编过）
+## 编译验证（push 前必须本地编过）
 ```bash
 # ISR 网关
 cmake -S TRLIB_ISR -B TRLIB_ISR/build
